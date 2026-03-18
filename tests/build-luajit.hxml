@@ -1,0 +1,7 @@
+--library utest
+--library ammer
+--main MainLuaJIT
+-D lua_jit
+-D ammer.lib.native.include=native
+-D ammer.lib.native.library=native
+--lua bin/luajit/test.lua
