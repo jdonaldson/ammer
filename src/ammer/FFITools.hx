@@ -91,10 +91,12 @@ class FFITools {
     var herePos = (macro null).pos;
     var ret = null;
     function c(type:ComplexType, ffi:FFIType):Bool {
-      if (Context.unify(Context.resolveType(type, herePos), resolved)) {
-        ret = ffi;
-        return true;
-      }
+      try {
+        if (Context.unify(Context.resolveType(type, herePos), resolved)) {
+          ret = ffi;
+          return true;
+        }
+      } catch (_:Dynamic) {}
       return false;
     }
     c((macro:Void), Void)
