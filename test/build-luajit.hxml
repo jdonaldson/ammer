@@ -1,0 +1,9 @@
+--library utest
+--library ammer
+-D lua_jit
+-D ammer.buildPath=bin/luajit
+-D ammer.outputPath=bin/luajit
+-D ammer.lib.native.libraryPaths=native-src
+-cp src
+--main MainLuaJIT
+--lua bin/luajit/test.lua

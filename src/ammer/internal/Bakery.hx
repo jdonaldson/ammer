@@ -123,6 +123,11 @@ class Bakery {
         targetId = "lua";
         targetCondition = 'Context.definedValue("target.name") == "lua"';
         targetDescription = "Haxe/Lua";
+      case LuaJit:
+        extraParams = "lua_jit";
+        targetId = "luajit";
+        targetCondition = 'Context.definedValue("target.name") == "lua" && Context.defined("lua_jit")';
+        targetDescription = "Haxe/LuaJIT";
       case Neko:
         extraParams = "neko";
         targetId = "neko";

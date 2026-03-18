@@ -1,5 +1,6 @@
 package def;
 
+#if !lua_jit
 @:ammer.sub((_ : test.TestArrays.TestArraysNative))
 @:ammer.sub((_ : test.TestBytes.TestBytesNative))
 @:ammer.sub((_ : test.TestCInjection.TestCInjectionNative))
@@ -9,6 +10,7 @@ package def;
 @:ammer.sub((_ : test.TestEnums.TestEnumsNative))
 @:ammer.sub((_ : test.TestHaxe.TestHaxeNative))
 @:ammer.sub((_ : test.TestHaxeRef.TestHaxeRefNative))
+#end
 @:ammer.sub((_ : test.TestMaths.TestMathsNative))
 @:ammer.sub((_ : test.TestSignature.TestSignatureNative))
 @:ammer.sub((_ : test.TestStrings.TestStringsNative))

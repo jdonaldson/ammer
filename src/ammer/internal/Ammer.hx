@@ -137,7 +137,13 @@ class Ammer {
           javaIncludePaths: getPaths("ammer.java.includePaths"),
           javaLibraryPaths: getPaths("ammer.java.libraryPaths"),
         } : ammer.core.plat.Java.JavaConfig);
-      case "lua": ({
+      case "lua":
+        Context.defined("lua_jit")
+        ? ({
+          buildPath: baseConfig.buildPath,
+          outputPath: baseConfig.outputPath,
+        } : ammer.core.plat.LuaJit.LuaJitConfig)
+        : ({
           buildPath: baseConfig.buildPath,
           outputPath: baseConfig.outputPath,
           luaIncludePaths: getPaths("ammer.lua.includePaths"),
