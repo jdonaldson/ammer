@@ -48,7 +48,7 @@ class Ammer {
       case Hl:
         Utils.ensureDirectory(config.hl.build);
         Utils.ensureDirectory(config.hl.output);
-      case Lua:
+      case Lua | LuaJIT:
         Utils.ensureDirectory(config.lua.build);
         Utils.ensureDirectory(config.lua.output);
       case _:
@@ -287,6 +287,7 @@ class Ammer {
       case Cpp: ammer.patch.PatchCpp.patch(ctx);
       case Hl: ammer.patch.PatchHl.patch(ctx);
       case Lua: ammer.patch.PatchLua.patch(ctx);
+      case LuaJIT: ammer.patch.PatchLuaJIT.patch(ctx);
       case Cross: ammer.patch.PatchCross.patch(ctx);
       case _: throw "!";
     }
@@ -340,6 +341,7 @@ class Ammer {
         case Cpp: new ammer.patch.PatchCpp.PatchCppMethod(mctx);
         case Hl: new ammer.patch.PatchHl.PatchHlMethod(mctx);
         case Lua: new ammer.patch.PatchLua.PatchLuaMethod(mctx);
+        case LuaJIT: new ammer.patch.PatchLuaJIT.PatchLuaJITMethod(mctx);
         case Cross: new ammer.patch.PatchCross.PatchCrossMethod(mctx);
         case _: throw "!";
       });
@@ -396,6 +398,8 @@ class Ammer {
         for (library in libraries)
           ammer.stub.StubLua.generate(config, library);
         ammer.build.BuildLua.build(config, libraries);
+      case LuaJIT:
+        ammer.build.BuildLuaJIT.build(config, libraries);
       case _:
     }
   }
@@ -515,6 +519,8 @@ class Ammer {
             TPath({name: "Pointer", pack: ["cpp"], params: [TPType(TPath({name: c.name, pack: c.pack}))]});
           case [Pointer, Lua]:
             TPath({name: "UserData", pack: ["lua"], params: []});
+          case [Pointer, LuaJIT]:
+            (macro : Dynamic);
           case [Pointer, _]:
             throw "!";
           case [Sublibrary, _]:

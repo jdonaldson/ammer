@@ -29,7 +29,7 @@ class Config {
       case "hl": AmmerPlatform.Hl;
       case "cpp": AmmerPlatform.Cpp;
       case "eval": AmmerPlatform.Eval;
-      case "lua": AmmerPlatform.Lua;
+      case "lua": Context.defined("lua_jit") ? AmmerPlatform.LuaJIT : AmmerPlatform.Lua;
       case "cross": AmmerPlatform.Cross;
       case _:
         Context.fatalError("unsupported ammer platform", Context.currentPos());
@@ -61,7 +61,7 @@ class Config {
           hlIncludePath: getPath("ammer.hl.hlInclude", null),
           hlLibraryPath: getPath("ammer.hl.hlLibrary", null)
         };
-      case Lua:
+      case Lua | LuaJIT:
         var outputDir = Path.directory(output);
         lua = {
           build: getPath("ammer.lua.build", outputDir),
@@ -130,6 +130,7 @@ enum AmmerPlatform {
   Eval;
   Hl;
   Lua;
+  LuaJIT;
   Cross;
 }
 

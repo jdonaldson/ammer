@@ -179,6 +179,7 @@ class PatchMethod {
             case Cpp: ammer.patch.PatchCpp.PatchCppMethod.mapType;
             case Hl: ammer.patch.PatchHl.PatchHlMethod.mapType;
             case Lua: ammer.patch.PatchLua.PatchLuaMethod.mapType;
+            case LuaJIT: ammer.patch.PatchLuaJIT.PatchLuaJITMethod.mapType;
             case _: mapType;
           })(norm[i])
         } ],
@@ -210,6 +211,7 @@ class PatchMethod {
         case Cpp: ammer.patch.PatchCpp.PatchCppMethod.mapType;
         case Hl: ammer.patch.PatchHl.PatchHlMethod.mapType;
         case Lua: ammer.patch.PatchLua.PatchLuaMethod.mapType;
+        case LuaJIT: ammer.patch.PatchLuaJIT.PatchLuaJITMethod.mapType;
         case _: mapType;
       })(ffi)
     });
